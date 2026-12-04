@@ -1,0 +1,34 @@
+name: Sync Upstream
+
+on:
+  schedule:
+    # 每天 UTC 20:00，约等于北京时间次日 04:00
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: master
+
+      - name: Sync upstream master via PR
+        uses: kuma0128/sync-upstream-action@v1
+        with:
+          upstream_repo: fxfall/ZWRT
+          upstream_branch: master
+          target_branch: master
+          mode: pr
+          pr_title: 'chore: sync upstream ZWRT master'
+          pr_body: 'Automated upstream sync from fxfall/ZWRT.'
+          pr_labels: 'upstream-sync'
+          token: ${{ secrets.GITHUB_TOKEN }}
+          create_issue_on_conflict: 'true'
