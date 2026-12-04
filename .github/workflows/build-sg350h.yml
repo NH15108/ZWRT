@@ -25,15 +25,18 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Maximize space
-        uses: easimon/maximize-build-space@master
-        with:
-          swap-size-mb: 4096
-          temp-reserve-mb: 1024
-          root-reserve-mb: 1024
+      - name: Setup swap
+        run: |
+          sudo fallocate -l 8G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192 status=progress
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          swapon --show
+          df -h /
 
       - name: Install deps
         run: |
+          export DEBIAN_FRONTEND=noninteractive
           sudo apt-get update
           sudo apt-get install -y \
             ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential \
