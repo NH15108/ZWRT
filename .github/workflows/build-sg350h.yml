@@ -20,7 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
@@ -58,9 +59,9 @@ jobs:
 
       - name: Apply config
         run: |
+          test -f .config.sg350h || { echo "FATAL: .config.sg350h 不存在"; ls -la; exit 1; }
           cp .config.sg350h .config
           make defconfig
-          # 关键校验：确保两个插件没被 defconfig 冲掉
           grep -q 'CONFIG_PACKAGE_luci-app-zte-iptv=y' .config || { echo "iptv 未被选中"; exit 1; }
           grep -q 'CONFIG_PACKAGE_luci-app-prism=y' .config || { echo "prism 未被选中"; exit 1; }
 
