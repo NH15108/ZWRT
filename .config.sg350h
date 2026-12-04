@@ -1,0 +1,16 @@
+CONFIG_TARGET_zte=y
+CONFIG_TARGET_zte_zx279133=y
+CONFIG_TARGET_zte_zx279133_DEVICE_star_sg350h=y
+
+CONFIG_PACKAGE_luci=y
+CONFIG_PACKAGE_luci-base=y
+CONFIG_PACKAGE_luci-theme-design=y
+CONFIG_DEFAULT_luci-theme-design=y
+
+CONFIG_PACKAGE_luci-app-zte-iptv=y
+CONFIG_PACKAGE_zte-iptv-omcproxy=y
+CONFIG_PACKAGE_zte-iptv-msd=y
+CONFIG_PACKAGE_luci-app-prism=y
+
+CONFIG_TARGET_ROOTFS_INITRAMFS=y
+CONFIG_TARGET_INITRAMFS_COMPRESSION_LZMA=y
